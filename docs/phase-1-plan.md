@@ -36,7 +36,7 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 | # | Decision | Options to compare |
 |---|----------|--------------------|
 | 0006 | Embedding model | Decided: Voyage AI `voyage-4`, 1024 dimensions, as a starting point ([ADR](decisions/0006-embedding-model.md)) |
-| 0007 | Chunking strategy | Fixed size with overlap vs splitting by CLT article vs recursive splitting |
+| 0007 | Chunking strategy | Decided: by article with recursive fallback ([ADR](decisions/0007-chunking-strategy.md)) |
 | 0008 | PDF text extraction | Decided: `unpdf`, per page ([ADR](decisions/0008-pdf-extraction.md)) |
 | 0009 | Similarity search | Cosine vs inner product, number of chunks returned (top-k), index type (HNSW vs IVFFlat) |
 | 0010 | Answer model and prompt | Which LLM, temperature, and how the prompt forces citations and "I don't know" |
@@ -53,8 +53,8 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 
 ### Week 2: ingestion (FR1, FR5, NFR2, NFR4)
 - [x] Decision 0008: PDF extraction.
-- [ ] Decision 0007: chunking strategy.
-- [ ] Database schema for collections, documents and chunks (written by you).
+- [x] Decision 0007: chunking strategy.
+- [x] Database schema for collections, documents and chunks (written by Claude at your request, explained line by line).
 - [ ] Chunking function (written by you).
 - [ ] Embedding generation in batches with retry.
 
