@@ -37,7 +37,7 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 |---|----------|--------------------|
 | 0006 | Embedding model | Decided: Voyage AI `voyage-4`, 1024 dimensions, as a starting point ([ADR](decisions/0006-embedding-model.md)) |
 | 0007 | Chunking strategy | Fixed size with overlap vs splitting by CLT article vs recursive splitting |
-| 0008 | PDF text extraction | `pdf-parse` vs `pdfjs-dist` vs using the official HTML of the law instead of the PDF |
+| 0008 | PDF text extraction | Decided: `unpdf`, per page ([ADR](decisions/0008-pdf-extraction.md)) |
 | 0009 | Similarity search | Cosine vs inner product, number of chunks returned (top-k), index type (HNSW vs IVFFlat) |
 | 0010 | Answer model and prompt | Which LLM, temperature, and how the prompt forces citations and "I don't know" |
 
@@ -52,7 +52,7 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 - [x] Set up Drizzle and the first migration.
 
 ### Week 2: ingestion (FR1, FR5, NFR2, NFR4)
-- [ ] Decision 0008: PDF extraction.
+- [x] Decision 0008: PDF extraction.
 - [ ] Decision 0007: chunking strategy.
 - [ ] Database schema for collections, documents and chunks (written by you).
 - [ ] Chunking function (written by you).

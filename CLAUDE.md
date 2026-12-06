@@ -32,6 +32,7 @@ It is a study and portfolio project. The goal is to learn AI engineering (RAG, e
 | 0004 | TS strict + oxlint/Prettier/Vitest, ESM (NestJS 12 defaults), kebab-case files with role suffix, camelCase variables, snake_case plural tables, Conventional Commits, no Husky for now | `docs/decisions/0004-code-conventions.md` |
 | 0005 | Drizzle ORM (native pgvector support), only inside `adapters/persistence` | `docs/decisions/0005-drizzle-orm.md` |
 | 0006 | Voyage AI `voyage-4`, 1024 dimensions, as a starting point; final choice from phase 2 evals (vs bge-m3) | `docs/decisions/0006-embedding-model.md` |
+| 0008 | `unpdf` (pdfjs wrapper), text extracted per page; header and line-break cleanup belongs to chunking | `docs/decisions/0008-pdf-extraction.md` |
 
 Quick reference of all conventions: `docs/CONVENTIONS.md`.
 
@@ -40,7 +41,6 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
 | # | Decision | Notes |
 |---|----------|-------|
 | 0007 | Chunking strategy | Fixed size with overlap vs by CLT article vs recursive |
-| 0008 | PDF extraction | pdf-parse vs pdfjs-dist vs official HTML of the law |
 | 0009 | Similarity search | Cosine vs inner product, top-k, HNSW vs IVFFlat |
 | 0010 | Answer model and prompt | **The user wants a Claude model.** Strong candidate: Claude Haiku 5.5 (`claude-haiku-5-5`, US$0.10 / US$0.50 per 1M input/output tokens). Check current models before recording. The API is billed in the Anthropic Console, separately from a Claude subscription. |
 
@@ -67,7 +67,7 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
    - Guide: https://www.trt4.jus.br/portais/media/503644143/Cartilha_Direito_e_Obrigacoes_no_Trabalho_site.pdf (TRT4, 2026)
    - Guide: https://mpt.mp.br/pgt/publicacoes/cartilhas/cartilha-direitos-das-trabalhadoras-domesticas/@@display-file/arquivo_pdf (MPT, domestic workers)
 5. The user creates the API keys and sets a monthly spending limit.
-6. ~~NestJS project~~ done. Drizzle is wired (`pg` driver, own provider in `adapters/persistence/`, `db:generate` + `db:migrate` with SQL files in `adapters/persistence/migrations/`, `DATABASE_URL` in `.env`). Schema (`collections`, `documents`, `document_chunks` with `vector(1024)`, no vector index yet) written by Claude at the user's request and applied as migration `0000_init`. Next: decision 0008 (PDF extraction), then 0007 (chunking).
+6. ~~NestJS project~~ done. Drizzle is wired (`pg` driver, own provider in `adapters/persistence/`, `db:generate` + `db:migrate` with SQL files in `adapters/persistence/migrations/`, `DATABASE_URL` in `.env`). Schema (`collections`, `documents`, `document_chunks` with `vector(1024)`, no vector index yet) written by Claude at the user's request and applied as migration `0000_init`. Decision 0008 done. Next: decision 0007 (chunking).
 
 ## Roadmap
 

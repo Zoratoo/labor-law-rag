@@ -65,3 +65,4 @@ Conventional Commits: `type(scope): description`, in English and in the imperati
 - [0004 Code conventions](decisions/0004-code-conventions.md)
 - [0005 Drizzle ORM](decisions/0005-drizzle-orm.md)
 - [0006 Embedding model](decisions/0006-embedding-model.md)
+- [0008 PDF extraction](decisions/0008-pdf-extraction.md)
