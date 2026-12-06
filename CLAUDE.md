@@ -29,7 +29,7 @@ It is a study and portfolio project. The goal is to learn AI engineering (RAG, e
 | 0001 | PostgreSQL with pgvector (one database, local and free) | `docs/decisions/0001-postgres-with-pgvector.md` |
 | 0002 | CLT first, generic engine, repo in English; each chunk stores collection and language | `docs/decisions/0002-topic-and-language.md` |
 | 0003 | Full hexagonal architecture (core with domain, ports, use cases; adapters outside) | `docs/decisions/0003-hexagonal-architecture.md` |
-| 0004 | TS strict + ESLint/Prettier, kebab-case files with role suffix, camelCase variables, snake_case plural tables, Conventional Commits, no Husky for now | `docs/decisions/0004-code-conventions.md` |
+| 0004 | TS strict + oxlint/Prettier/Vitest, ESM (NestJS 12 defaults), kebab-case files with role suffix, camelCase variables, snake_case plural tables, Conventional Commits, no Husky for now | `docs/decisions/0004-code-conventions.md` |
 | 0005 | Drizzle ORM (native pgvector support), only inside `adapters/persistence` | `docs/decisions/0005-drizzle-orm.md` |
 | 0006 | Voyage AI `voyage-4`, 1024 dimensions, as a starting point; final choice from phase 2 evals (vs bge-m3) | `docs/decisions/0006-embedding-model.md` |
 
@@ -52,7 +52,7 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
   - `.env.example` and `.env`, both without keys.
   - `.gitignore`, `README.md`, ADRs 0001 to 0005, `docs/CONVENTIONS.md`, `docs/phase-1-plan.md` (requirements, acceptance criteria, weekly tasks).
   - `docs/progress/TEMPLATE.md`: the step log template.
-- No NestJS code yet.
+- NestJS 12 project in place (ESM, oxlint, Vitest), hexagonal folders under `src/` (empty ones hold `.gitkeep`), only a `GET /health` endpoint. The `@nestjs/observe` telemetry, `@nestjs/mau` and the `deploy` script the CLI adds were removed on purpose; tracing is a phase 4 decision. The CLI's generated `AGENTS.md`/`CLAUDE.md` were not copied.
 - `data/documents/` has the CLT (173 pages, Oct 2025) and the TRT4 and MPT guides. PDFs are git-ignored; `data/documents/README.md` lists names and sources.
 - The user keeps a study diary in Portuguese **outside the repo** at `~/Documents/RoadMap/diario-ia/` (template `MODELO.md`).
 - Docs use `<provider>/` adapters as the generic example. `.env.example` has `VOYAGE_API_KEY` and `LLM_API_KEY`; the user updates their own `.env` to match.
@@ -67,7 +67,7 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
    - Guide: https://www.trt4.jus.br/portais/media/503644143/Cartilha_Direito_e_Obrigacoes_no_Trabalho_site.pdf (TRT4, 2026)
    - Guide: https://mpt.mp.br/pgt/publicacoes/cartilhas/cartilha-direitos-das-trabalhadoras-domesticas/@@display-file/arquivo_pdf (MPT, domestic workers)
 5. The user creates the API keys and sets a monthly spending limit.
-6. Create the NestJS project with the hexagonal layout and strict TS, then set up Drizzle and the first migration.
+6. ~~NestJS project~~ done. Next: set up Drizzle and the first migration (the user writes the schema).
 
 ## Roadmap
 
