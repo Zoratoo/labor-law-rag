@@ -31,6 +31,7 @@ It is a study and portfolio project. The goal is to learn AI engineering (RAG, e
 | 0003 | Full hexagonal architecture (core with domain, ports, use cases; adapters outside) | `docs/decisions/0003-hexagonal-architecture.md` |
 | 0004 | TS strict + ESLint/Prettier, kebab-case files with role suffix, camelCase variables, snake_case plural tables, Conventional Commits, no Husky for now | `docs/decisions/0004-code-conventions.md` |
 | 0005 | Drizzle ORM (native pgvector support), only inside `adapters/persistence` | `docs/decisions/0005-drizzle-orm.md` |
+| 0006 | Voyage AI `voyage-4`, 1024 dimensions, as a starting point; final choice from phase 2 evals (vs bge-m3) | `docs/decisions/0006-embedding-model.md` |
 
 Quick reference of all conventions: `docs/CONVENTIONS.md`.
 
@@ -38,7 +39,6 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
 
 | # | Decision | Notes |
 |---|----------|-------|
-| 0006 | Embedding model | Anthropic has no embedding model. Options: Voyage AI (recommended by Anthropic, access via MongoDB Atlas keys), OpenAI embeddings, or an open model run locally (e.g. bge-m3 via Ollama, free, good in Portuguese). The user should first study what an embedding is and what cosine similarity measures. |
 | 0007 | Chunking strategy | Fixed size with overlap vs by CLT article vs recursive |
 | 0008 | PDF extraction | pdf-parse vs pdfjs-dist vs official HTML of the law |
 | 0009 | Similarity search | Cosine vs inner product, top-k, HNSW vs IVFFlat |
@@ -46,7 +46,7 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
 
 ## Current state
 
-- Folder: `~/Documents/labor-law-rag`, git initialized on `main`, **no commits yet**.
+- Folder: `~/Documents/labor-law-rag`, git on `main`, public repo at https://github.com/Zoratoo/labor-law-rag. First commit `d785431` pushed.
 - Done:
   - `docker-compose.yml`: Postgres 17 with pgvector 0.8.7 on port 5433, with the `vector` extension created by `db/init/001_vector_extension.sql`.
   - `.env.example` and `.env`, both without keys.
@@ -55,13 +55,13 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
 - No NestJS code yet.
 - `data/documents/` is empty.
 - The user keeps a study diary in Portuguese **outside the repo** at `~/Documents/RoadMap/diario-ia/` (template `MODELO.md`).
-- Docs and `.env.example` are provider-neutral (`EMBEDDING_API_KEY`, `LLM_API_KEY`, `<provider>/` adapters). The user's local `.env` may still have `OPENAI_API_KEY`; they update it themselves.
+- Docs use `<provider>/` adapters as the generic example. `.env.example` has `VOYAGE_API_KEY` and `LLM_API_KEY`; the user updates their own `.env` to match.
 
 ## Next steps (Week 1 of phase 1)
 
-1. The user skims ADRs 0003 to 0005 and CONVENTIONS, then makes the first commit (suggested: `docs: add project plan, conventions and decision records`) after checking `.env` is not staged.
-2. The user studies embeddings and cosine similarity (about 30 minutes) and explains them back.
-3. Present the options for decision 0006 and record the chosen one. Record 0010 (Claude model) when we get to it, or earlier if the user asks.
+1. ~~First commit~~ done.
+2. ~~Study embeddings~~ done (the user prefers written model answers over re-explaining when a concept is not fixed yet).
+3. ~~Decision 0006~~ done. Record 0010 (Claude model) when we get to it, or earlier if the user asks.
 4. Download the documents into `data/documents/` (the user or Claude, with permission):
    - CLT: https://www2.senado.leg.br/bdsf/bitstream/handle/id/799978/CLT_normas_correlatas_8ed.pdf (Senado, 8th edition, updated Sept 2025)
    - Guide: https://www.trt4.jus.br/portais/media/503644143/Cartilha_Direito_e_Obrigacoes_no_Trabalho_site.pdf (TRT4, 2026)

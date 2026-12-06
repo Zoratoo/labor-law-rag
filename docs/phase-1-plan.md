@@ -35,7 +35,7 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 
 | # | Decision | Options to compare |
 |---|----------|--------------------|
-| 0006 | Embedding model | Hosted (e.g. Voyage AI, OpenAI) vs an open model run locally (e.g. bge-m3 via Ollama): cost, vector size, quality in Portuguese |
+| 0006 | Embedding model | Decided: Voyage AI `voyage-4`, 1024 dimensions, as a starting point ([ADR](decisions/0006-embedding-model.md)) |
 | 0007 | Chunking strategy | Fixed size with overlap vs splitting by CLT article vs recursive splitting |
 | 0008 | PDF text extraction | `pdf-parse` vs `pdfjs-dist` vs using the official HTML of the law instead of the PDF |
 | 0009 | Similarity search | Cosine vs inner product, number of chunks returned (top-k), index type (HNSW vs IVFFlat) |
@@ -44,10 +44,10 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 ## Tasks
 
 ### Week 1: understand and set up
-- [ ] Study embeddings and cosine similarity; explain them back in your own words.
+- [x] Study embeddings and cosine similarity; explain them back in your own words.
 - [ ] Download the CLT and two labor law guides into `data/documents/`.
 - [ ] Create the API keys for the chosen providers (0006 and 0010), put them in `.env` and set a monthly spending limit.
-- [ ] Decision 0006: embedding model.
+- [x] Decision 0006: embedding model.
 - [ ] Create the NestJS project with the hexagonal layout and strict TypeScript (see [CONVENTIONS](CONVENTIONS.md)).
 - [ ] Set up Drizzle and the first migration.
 
