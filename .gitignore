@@ -4,3 +4,6 @@ dist/
 *.log
 # Source PDFs are downloaded locally; large files are not versioned.
 data/documents/*.pdf
+
+# Source documents (downloaded locally, see data/documents/README.md)
+data/documents/*.pdf

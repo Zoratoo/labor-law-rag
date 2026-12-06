@@ -53,7 +53,7 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
   - `.gitignore`, `README.md`, ADRs 0001 to 0005, `docs/CONVENTIONS.md`, `docs/phase-1-plan.md` (requirements, acceptance criteria, weekly tasks).
   - `docs/progress/TEMPLATE.md`: the step log template.
 - No NestJS code yet.
-- `data/documents/` is empty.
+- `data/documents/` has the CLT (173 pages, Oct 2025) and the TRT4 and MPT guides. PDFs are git-ignored; `data/documents/README.md` lists names and sources.
 - The user keeps a study diary in Portuguese **outside the repo** at `~/Documents/RoadMap/diario-ia/` (template `MODELO.md`).
 - Docs use `<provider>/` adapters as the generic example. `.env.example` has `VOYAGE_API_KEY` and `LLM_API_KEY`; the user updates their own `.env` to match.
 
