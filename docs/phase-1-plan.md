@@ -45,11 +45,11 @@ User interface, agents and tools, automated evals, authentication, deploy, reran
 
 ### Week 1: understand and set up
 - [x] Study embeddings and cosine similarity; explain them back in your own words.
-- [ ] Download the CLT and two labor law guides into `data/documents/`.
+- [x] Download the CLT and two labor law guides into `data/documents/`.
 - [ ] Create the API keys for the chosen providers (0006 and 0010), put them in `.env` and set a monthly spending limit.
 - [x] Decision 0006: embedding model.
-- [ ] Create the NestJS project with the hexagonal layout and strict TypeScript (see [CONVENTIONS](CONVENTIONS.md)).
-- [ ] Set up Drizzle and the first migration.
+- [x] Create the NestJS project with the hexagonal layout and strict TypeScript (see [CONVENTIONS](CONVENTIONS.md)).
+- [x] Set up Drizzle and the first migration.
 
 ### Week 2: ingestion (FR1, FR5, NFR2, NFR4)
 - [ ] Decision 0008: PDF extraction.

@@ -67,7 +67,7 @@ Quick reference of all conventions: `docs/CONVENTIONS.md`.
    - Guide: https://www.trt4.jus.br/portais/media/503644143/Cartilha_Direito_e_Obrigacoes_no_Trabalho_site.pdf (TRT4, 2026)
    - Guide: https://mpt.mp.br/pgt/publicacoes/cartilhas/cartilha-direitos-das-trabalhadoras-domesticas/@@display-file/arquivo_pdf (MPT, domestic workers)
 5. The user creates the API keys and sets a monthly spending limit.
-6. ~~NestJS project~~ done. Next: set up Drizzle and the first migration (the user writes the schema).
+6. ~~NestJS project~~ done. Drizzle is wired (`pg` driver, own provider in `adapters/persistence/`, `db:generate` + `db:migrate` with SQL files in `adapters/persistence/migrations/`, `DATABASE_URL` in `.env`). Schema (`collections`, `documents`, `document_chunks` with `vector(1024)`, no vector index yet) written by Claude at the user's request and applied as migration `0000_init`. Next: decision 0008 (PDF extraction), then 0007 (chunking).
 
 ## Roadmap
 
